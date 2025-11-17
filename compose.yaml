@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    environment:
+      SQL_HOST: postgres
+      SQL_PORT: 5432
+      ROOT_DB_NAME: postsql
+      ROOT_USER: root
+      ROOT_PASS: root
+      DB_NAME: docker_network_monitor
+      DB_USER: network
+      DB_PASSWORD: network
+      GLOBAL_PING: 8.8.8.8
+      GLOBAL_DNS: 9.9.9.9
+      RUNNING_DELAY: 30
+      DB_RETRY_DELAY: 10
+      DB_MAX_RETRIES: 60
+    command: python main.py
+    networks:
+      sql_net: null
+    restart: always
+networks:
+  sql_net:
+    external: true
